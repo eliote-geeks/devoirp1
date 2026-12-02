@@ -1,0 +1,12 @@
+Pizza Reine fabriquee
+Pate = croisée
+Sauce = douce
+Garniture = jambon+champignon
+Pizza Piquante fabriquee
+Pate = feuilletée
+Sauce = piquante
+Garniture = pepperoni+salami
+Pizza Vegetarienne fabriquee
+Pate = fine
+Sauce = tomate
+Garniture = poivrons+champignons+olives

@@ -1,0 +1,18 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", nodesep=.25, ranksep=.55];
+node [shape=plain,fontname="Helvetica",fontsize=10];
+edge [color="#344054", arrowsize=.7];
+Client [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E9EEF5"><B>Client</B></TD></TR><TR><TD ALIGN="LEFT">+ main(args: String[]) : void</TD></TR></TABLE>>];
+Directeur [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E9EEF5"><B>Directeur</B></TD></TR><TR><TD ALIGN="LEFT">+ construirePizzaReine() : Pizza<BR ALIGN="LEFT"/>+ construirePizzaPiquante() : Pizza</TD></TR></TABLE>>];
+MonteurPizza [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E9EEF5"><B><I>MonteurPizza</I></B></TD></TR><TR><TD ALIGN="LEFT"># pizza : Pizza</TD></TR><TR><TD ALIGN="LEFT">+ monterPate() : void<BR ALIGN="LEFT"/>+ monterSauce() : void<BR ALIGN="LEFT"/>+ monterGarniture() : void<BR ALIGN="LEFT"/>+ getPizza() : Pizza</TD></TR></TABLE>>];
+Pizza [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E9EEF5"><B>Pizza</B></TD></TR><TR><TD ALIGN="LEFT">- pate : String<BR ALIGN="LEFT"/>- sauce : String<BR ALIGN="LEFT"/>- garniture : String</TD></TR><TR><TD ALIGN="LEFT">+ setPate(pate: String) : void<BR ALIGN="LEFT"/>+ setSauce(sauce: String) : void<BR ALIGN="LEFT"/>+ setGarniture(garniture: String) : void<BR ALIGN="LEFT"/>+ print() : void</TD></TR></TABLE>>];
+MonteurPizzaReine [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E9EEF5"><B>MonteurPizzaReine</B></TD></TR><TR><TD ALIGN="LEFT">+ monterPate() : void<BR ALIGN="LEFT"/>+ monterSauce() : void<BR ALIGN="LEFT"/>+ monterGarniture() : void</TD></TR></TABLE>>];
+MonteurPizzaPiquante [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E9EEF5"><B>MonteurPizzaPiquante</B></TD></TR><TR><TD ALIGN="LEFT">+ monterPate() : void<BR ALIGN="LEFT"/>+ monterSauce() : void<BR ALIGN="LEFT"/>+ monterGarniture() : void</TD></TR></TABLE>>];
+Client -> Directeur [style=dashed,arrowhead=open];
+Directeur -> MonteurPizza [style=dashed,arrowhead=open];
+MonteurPizza -> Pizza [style=dashed,arrowhead=open];
+MonteurPizza -> MonteurPizzaReine [dir=back,arrowtail=empty];
+MonteurPizza -> MonteurPizzaPiquante [dir=back,arrowtail=empty];
+Directeur -> MonteurPizzaReine [style=dashed,arrowhead=open,constraint=false];
+Directeur -> MonteurPizzaPiquante [style=dashed,arrowhead=open,constraint=false];
+}
